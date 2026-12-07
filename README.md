@@ -1,4 +1,4 @@
-# JobPilot AI — runnable starter
+# Career Pilot AI
 
 ## Setup (Windows / VS Code)
 1. Install Python 3.10+ and MySQL (optional for first run).
