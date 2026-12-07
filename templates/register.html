@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Create Account | CareerPilot AI{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+    <div class="auth-card">
+        <div class="auth-icon"><i class="bi bi-person-plus"></i></div>
+        <h2>Create your account</h2><p>Start organising your career journey.</p>
+        <form method="POST">
+            <label>Full name</label>
+            <input class="form-control mb-3" name="name" required placeholder="Your name">
+            <label>Email address</label>
+            <input class="form-control mb-3" type="email" name="email" required placeholder="you@example.com">
+            <label>Password</label>
+            <input class="form-control mb-4" type="password" name="password" minlength="6" required placeholder="At least 6 characters">
+            <button class="btn btn-primary w-100">Create account <i class="bi bi-arrow-right ms-1"></i></button>
+        </form>
+        <p class="auth-switch">Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+    </div>
+</div>
+{% endblock %}

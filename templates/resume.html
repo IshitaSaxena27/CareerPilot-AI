@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Resume Analysis | CareerPilot AI{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">RESUME INTELLIGENCE</span><h1>Resume analysis</h1><p>Upload a PDF to extract skills and check common resume sections.</p></div></div>
+<div class="panel mb-4">
+    <h4>Upload your resume</h4>
+    <p class="muted">PDF only · Maximum file size: 5 MB</p>
+    <form method="POST" enctype="multipart/form-data" class="upload-form">
+        <input class="form-control" type="file" name="resume_file" accept=".pdf,application/pdf" required>
+        <button class="btn btn-primary mt-3"><i class="bi bi-cloud-arrow-up me-1"></i> Upload and analyse</button>
+    </form>
+    {% if current_user.resume_filename %}<p class="mt-3 mb-0"><i class="bi bi-file-pdf text-danger"></i> Uploaded: {{ current_user.resume_filename }}</p>{% endif %}
+</div>
+
+{% if current_user.resume_text %}
+<div class="row g-4">
+    <div class="col-md-4"><div class="panel text-center"><div class="score-circle">{{ analysis.score }}%</div><h5>Section checklist</h5><p class="muted small">Percentage of common sections detected in your resume text.</p></div></div>
+    <div class="col-md-8"><div class="panel"><h4>Section detection</h4>
+        {% for section, exists in analysis.sections.items() %}
+        <div class="check-row"><span>{{ section }}</span>{% if exists %}<span class="status-ok"><i class="bi bi-check-circle-fill"></i> Detected</span>{% else %}<span class="status-missing"><i class="bi bi-exclamation-circle"></i> Not detected</span>{% endif %}</div>
+        {% endfor %}
+    </div></div>
+</div>
+<div class="panel mt-4"><h4>Extracted skills</h4><p class="muted">Skills detected using a predefined keyword list. Review them for accuracy.</p>
+    {% if analysis.skills %}<div class="skill-list">{% for skill in analysis.skills %}<span class="skill-chip">{{ skill }}</span>{% endfor %}</div>{% else %}<p>No recognised skills were detected.</p>{% endif %}
+</div>
+<div class="panel mt-4"><h4>Suggestions</h4>
+    {% for suggestion in analysis.suggestions %}<div class="suggestion-row"><i class="bi bi-lightbulb"></i>{{ suggestion }}</div>{% else %}<p>No basic section suggestions.</p>{% endfor %}
+</div>
+{% else %}
+<div class="empty-state panel"><i class="bi bi-file-earmark-pdf"></i><h5>Your analysis will appear here</h5><p>Upload a readable PDF resume to get started.</p></div>
+{% endif %}
+{% endblock %}

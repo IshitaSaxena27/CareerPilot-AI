@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}CareerPilot AI | Build Your Career{% endblock %}
+{% block content %}
+<section class="hero-section">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+            <span class="eyebrow"><i class="bi bi-stars"></i> YOUR CAREER, ONE STEP AHEAD</span>
+            <h1 class="hero-title">Navigate your career with <span>intelligence.</span></h1>
+            <p class="hero-copy">Analyse your resume, discover relevant job matches, identify skill gaps and prepare for interviews — all in one workspace.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+                <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">Create free account <i class="bi bi-arrow-right ms-2"></i></a>
+                <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">Sign in</a>
+            </div>
+            <div class="hero-note mt-4"><i class="bi bi-check-circle-fill"></i> No paid API or external dataset required for the demo</div>
+        </div>
+        <div class="col-lg-5">
+            <div class="hero-visual">
+                <div class="visual-top"><span></span><span></span><span></span><small>CAREER OVERVIEW</small></div>
+                <div class="visual-card">
+                    <div class="d-flex justify-content-between"><span>Resume readiness</span><i class="bi bi-file-earmark-check"></i></div>
+                    <h2>78%</h2><div class="progress"><div class="progress-bar" style="width:78%"></div></div>
+                </div>
+                <div class="visual-card">
+                    <div class="d-flex justify-content-between"><span>Recommended direction</span><i class="bi bi-bullseye"></i></div>
+                    <h4>Data Analyst</h4><small>Based on your skills and interests</small>
+                </div>
+                <div class="visual-bottom"><i class="bi bi-stars"></i> Your next opportunity starts here.</div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="feature-section">
+    <div class="text-center mb-5">
+        <span class="eyebrow">ONE PLATFORM, MULTIPLE TOOLS</span>
+        <h2 class="section-title">Everything you need to move forward</h2>
+    </div>
+    <div class="row g-4">
+        {% for icon, title, desc in [
+        ('file-earmark-person','Resume Analysis','Extract skills and review important resume sections.'),
+        ('graph-up-arrow','Job Matching','Compare your profile with job requirements.'),
+        ('bullseye','Skill Gap Analysis','Find the skills you may need to improve.'),
+        ('clipboard-check','ATS Keyword Check','Compare resume keywords with a job description.'),
+        ('chat-square-text','Interview Preparation','Generate role-based practice questions.'),
+        ('kanban','Application Tracker','Keep track of your job application progress.')
+        ] %}
+        <div class="col-md-6 col-lg-4">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-{{ icon }}"></i></div>
+                <h5>{{ title }}</h5><p>{{ desc }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

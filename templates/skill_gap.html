@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Skill Gap Analysis | CareerPilot AI{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">SKILL DEVELOPMENT</span><h1>Skill gap analysis</h1><p>Compare your listed skills with the requirements of a selected sample role.</p></div></div>
+<div class="panel form-panel">
+    <form method="POST">
+        <label>Select a job role</label>
+        <select class="form-select" name="job_id" required>
+            <option value="">Choose a role</option>
+            {% for job in jobs %}<option value="{{ job.id }}" {% if selected_job and selected_job.id == job.id %}selected{% endif %}>{{ job.title }} — {{ job.company }}</option>{% endfor %}
+        </select>
+        <button class="btn btn-primary mt-3">Analyse skill gap</button>
+    </form>
+</div>
+{% if result and selected_job %}
+<div class="panel mt-4">
+    <span class="demo-tag">Demo job</span><h4 class="mt-2">{{ selected_job.title }}</h4>
+    <div class="d-flex align-items-center gap-3 mt-3"><div class="score-circle small-score">{{ result.percentage }}%</div><div><h5>Skill coverage</h5><p class="muted mb-0">{{ result.matched|length }} of {{ result.matched|length + result.missing|length }} listed skills matched.</p></div></div>
+    <progress class="skill-gap-progress my-3" value="{{ result.percentage }}" max="100" aria-label="Skill coverage">{{ result.percentage }}%</progress>
+    <div class="row g-4">
+        <div class="col-md-6"><h5 class="text-success">Skills you have</h5><div class="skill-list">{% for skill in result.matched %}<span class="skill-chip">{{ skill }}</span>{% else %}<p class="muted">No matching skills detected.</p>{% endfor %}</div></div>
+        <div class="col-md-6"><h5 class="text-danger">Skills to work on</h5><div class="skill-list">{% for skill in result.missing %}<span class="skill-chip missing-chip">{{ skill }}</span>{% else %}<p class="muted">No missing skills detected.</p>{% endfor %}</div></div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

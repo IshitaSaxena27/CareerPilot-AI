@@ -1,0 +1,116 @@
+
+{% extends "base.html" %}
+{% block title %}Job Matches | CareerPilot AI{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">LIVE PROFILE-BASED RECOMMENDATIONS</span>
+        <h1>Your job matches</h1>
+        <p>
+            Real job vacancies ranked using your resume, skills,
+            target role and location.
+        </p>
+    </div>
+</div>
+
+{% if not current_user.skills and not current_user.resume_text %}
+<div class="notice-box">
+    Add your skills or upload your resume to improve matching.
+    <a href="{{ url_for('profile') }}">Update profile</a>
+</div>
+{% endif %}
+
+{% for item in results %}
+
+<div class="panel match-card mb-3">
+
+    <div class="d-flex justify-content-between flex-wrap gap-3">
+
+        <div>
+            <span class="demo-tag">Jooble API</span>
+
+            <h4 class="mt-2 mb-1">
+                {{ item.job.title }}
+            </h4>
+
+            <p class="muted">
+                {{ item.job.company }} · {{ item.job.location }}
+            </p>
+        </div>
+
+        <div class="match-score">
+            <strong>{{ item.score }}%</strong>
+            <small>Match score</small>
+        </div>
+
+    </div>
+
+    <progress
+        class="match-progress mt-2 mb-3"
+        value="{{ item.score }}"
+        max="100">
+    </progress>
+
+    <div class="row">
+
+        <div class="col-md-6">
+            <strong class="small text-success">Matching skills</strong>
+
+            <div class="skill-list mt-2">
+                {% for skill in item.matched %}
+                    <span class="skill-chip">{{ skill }}</span>
+                {% else %}
+                    <small class="muted">No overlap detected.</small>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <strong class="small text-danger">Skills to develop</strong>
+
+            <div class="skill-list mt-2">
+                {% for skill in item.missing %}
+                    <span class="skill-chip missing-chip">{{ skill }}</span>
+                {% else %}
+                    <small class="muted">No missing skills detected.</small>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+
+    <div class="d-flex gap-2 mt-3 flex-wrap">
+
+        <form method="POST"
+              action="{{ url_for('save_job', job_id=item.job.id) }}">
+            <button class="btn btn-outline-primary btn-sm">
+                Add to tracker
+            </button>
+        </form>
+
+        {% if item.job.source_url %}
+        <a href="{{ item.job.source_url }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-primary btn-sm">
+            Apply on Jooble
+            <i class="bi bi-box-arrow-up-right"></i>
+        </a>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% else %}
+
+<div class="panel empty-state">
+    <h5>No live job matches found</h5>
+    <p>Try changing your target role or location.</p>
+</div>
+
+{% endfor %}
+
+{% endblock %}

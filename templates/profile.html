@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}My Profile | CareerPilot AI{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">PERSONAL DETAILS</span><h1>My Profile</h1><p>Keep your career preferences and skills updated.</p></div></div>
+<div class="panel form-panel">
+    <form method="POST">
+        <div class="row g-3">
+            <div class="col-md-6"><label>Full name</label><input class="form-control" name="name" value="{{ current_user.name }}" required></div>
+            <div class="col-md-6"><label>Email</label><input class="form-control" value="{{ current_user.email }}" disabled></div>
+            <div class="col-md-6"><label>Target job role</label><input class="form-control" name="target_role" value="{{ current_user.target_role or '' }}" placeholder="e.g. Data Analyst"></div>
+            <div class="col-md-6"><label>Preferred location</label><input class="form-control" name="preferred_location" value="{{ current_user.preferred_location or '' }}" placeholder="e.g. Remote, Pune"></div>
+            <div class="col-12"><label>Your skills</label><textarea class="form-control" name="skills" rows="4" placeholder="Python, SQL, Excel, Power BI">{{ current_user.skills or '' }}</textarea><small class="form-text">Separate skills with commas. Only list skills you can explain.</small></div>
+        </div>
+        <button class="btn btn-primary mt-4">Save profile</button>
+    </form>
+</div>
+{% endblock %}

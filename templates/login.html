@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Login | CareerPilot AI{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+    <div class="auth-card">
+        <div class="auth-icon"><i class="bi bi-compass"></i></div>
+        <h2>Welcome back</h2><p>Log in to continue your career journey.</p>
+        <form method="POST">
+            <label>Email address</label>
+            <input class="form-control mb-3" type="email" name="email" required placeholder="you@example.com">
+            <label>Password</label>
+            <input class="form-control mb-4" type="password" name="password" required placeholder="Enter password">
+            <button class="btn btn-primary w-100">Login <i class="bi bi-arrow-right ms-1"></i></button>
+        </form>
+        <p class="auth-switch">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+    </div>
+</div>
+{% endblock %}

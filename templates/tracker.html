@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Application Tracker | CareerPilot AI{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">APPLICATION MANAGEMENT</span><h1>Application tracker</h1><p>Update the status of jobs you are interested in.</p></div><a class="btn btn-primary" href="{{ url_for('jobs') }}">Explore jobs</a></div>
+{% for application in applications %}
+<div class="panel mb-3">
+    <div class="d-flex justify-content-between flex-wrap gap-2">
+        <div><h5>{{ application.job.title }}</h5><p class="muted mb-2">{{ application.job.company }} · {{ application.job.location }}</p></div>
+        <span class="status-pill">{{ application.status }}</span>
+    </div>
+    <form method="POST" action="{{ url_for('update_application', application_id=application.id) }}" class="row g-2 align-items-end">
+        <div class="col-md-4"><label>Application status</label>
+            <select class="form-select" name="status">
+                {% for status in ['Interested','Applied','Interview','Offer','Rejected'] %}
+                <option value="{{ status }}" {% if application.status == status %}selected{% endif %}>{{ status }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-6"><label>Notes</label><input class="form-control" name="notes" value="{{ application.notes or '' }}" placeholder="Add a reminder or note"></div>
+        <div class="col-md-2"><button class="btn btn-primary w-100">Update</button></div>
+    </form>
+</div>
+{% else %}
+<div class="panel empty-state"><i class="bi bi-kanban"></i><h5>Your tracker is empty</h5><p>Save a job listing to start tracking your applications.</p><a class="btn btn-primary" href="{{ url_for('jobs') }}">Explore sample jobs</a></div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | CareerPilot AI{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><span class="eyebrow">YOUR WORKSPACE</span><h1>Welcome, {{ current_user.name }} 👋</h1><p>Here is an overview of your career progress.</p></div>
+    <a class="btn btn-primary" href="{{ url_for('profile') }}"><i class="bi bi-pencil-square me-1"></i> Update profile</a>
+</div>
+
+<div class="row g-3 mb-4">
+    {% for label, value, icon in [
+    ('Saved applications',counts.total,'bookmark'),
+    ('Applied',counts.applied,'send'),
+    ('Interviews',counts.interviews,'people'),
+    ('Offers',counts.offers,'trophy')
+    ] %}
+    <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-icon"><i class="bi bi-{{ icon }}"></i></div><div class="stat-number">{{ value }}</div><div class="stat-label">{{ label }}</div></div></div>
+    {% endfor %}
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="panel h-100">
+            <div class="panel-heading"><div><h4>Career tools</h4><p>Choose what you want to work on next.</p></div></div>
+            <div class="tool-grid">
+                <a href="{{ url_for('resume') }}"><i class="bi bi-file-earmark-person"></i><span>Resume analysis</span><small>Review your resume</small></a>
+                <a href="{{ url_for('matches') }}"><i class="bi bi-stars"></i><span>Job matches</span><small>Find relevant roles</small></a>
+                <a href="{{ url_for('skill_gap') }}"><i class="bi bi-bullseye"></i><span>Skill gap</span><small>Compare required skills</small></a>
+                <a href="{{ url_for('ats') }}"><i class="bi bi-clipboard-check"></i><span>ATS check</span><small>Compare keywords</small></a>
+                <a href="{{ url_for('interview') }}"><i class="bi bi-chat-square-text"></i><span>Interview prep</span><small>Practise questions</small></a>
+                <a href="{{ url_for('tracker') }}"><i class="bi bi-kanban"></i><span>Application tracker</span><small>Track your progress</small></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="panel h-100">
+            <div class="panel-heading"><div><h4>Resume overview</h4><p>Based on the resume you uploaded.</p></div></div>
+            {% if current_user.resume_text %}
+                <div class="score-circle">{{ resume_data.score }}%</div>
+                <p class="text-center muted">Section checklist score — not an employer or ATS score.</p>
+                <div class="skill-list">
+                    {% for skill in resume_data.skills[:10] %}<span class="skill-chip">{{ skill }}</span>{% endfor %}
+                </div>
+                <a class="btn btn-outline-primary w-100 mt-3" href="{{ url_for('resume') }}">View full analysis</a>
+            {% else %}
+                <div class="empty-state"><i class="bi bi-file-earmark-arrow-up"></i><h5>No resume uploaded</h5><p>Upload your PDF resume to extract skills and use the analysis tools.</p><a class="btn btn-primary" href="{{ url_for('resume') }}">Upload resume</a></div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="panel mt-4">
+    <div class="panel-heading"><div><h4>Explore sample opportunities</h4><p>These are demo listings for project demonstration, not verified live vacancies.</p></div><a href="{{ url_for('jobs') }}">View all <i class="bi bi-arrow-right"></i></a></div>
+    <div class="row g-3">
+        {% for job in jobs %}
+        <div class="col-md-6"><div class="job-mini"><div><h6>{{ job.title }}</h6><p>{{ job.company }} · {{ job.location }}</p></div><span class="demo-tag">Demo</span></div></div>
+        {% else %}<p>No listings yet.</p>{% endfor %}
+    </div>
+</div>
+{% endblock %}

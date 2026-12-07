@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Interview Preparation | CareerPilot AI{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">INTERVIEW PRACTICE</span><h1>Prepare for your interview</h1><p>Generate practice questions based on your target role and detected skills.</p></div></div>
+<div class="panel form-panel">
+    <form method="POST">
+        <label>Target role</label>
+        <input class="form-control" name="role" value="{{ current_user.target_role or '' }}" placeholder="e.g. Data Analyst">
+        <button class="btn btn-primary mt-3"><i class="bi bi-stars me-1"></i> Generate questions</button>
+    </form>
+</div>
+{% if questions %}
+<div class="panel mt-4">
+    <h4>Your practice questions</h4><p class="muted">These are template-generated practice questions, not questions retrieved from a company's interview database.</p>
+    <div class="question-list">
+        {% for question in questions %}
+        <div class="question-item"><span>{{ "%02d"|format(loop.index) }}</span><p>{{ question }}</p></div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}
